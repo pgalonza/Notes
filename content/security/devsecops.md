@@ -10,7 +10,7 @@ summary: "Reference notes on application security and DevSecOps: an overview of 
 
 ## Overview
 
-Frameworks covered in this note fall into five levels, from abstract to concrete:
+Frameworks covered in this note fall into six levels, from abstract to concrete:
 
 - Maturity models — "where we are now and where to move"
     - SAMM, BSIMM, DSOMM, DAF
@@ -21,10 +21,9 @@ Frameworks covered in this note fall into five levels, from abstract to concrete
 - Approaches and practices — "how security is embedded into team work"
     - Paved Road + Guardrails, Shift Left
 - Standards and checklists — "specific requirements and control lists"
-    - ISO/IEC 27034, GOST R 56939-2024, OWASP ASVS, OWASP Top 10, CIS Controls, CWE Top 25
+    - ISO/IEC 27034, GOST R 56939-2024, GOST R 58412-2019, OWASP ASVS, OWASP Top 10, OWASP API Security Top 10, OWASP LLM Top 10, CIS Controls, CWE Top 25, CISQ, MISRA C/C++
 - Static analysis internals — "how SAST tools actually see the code"
-    - AST, IR, SSA, CFG, dataflow, taint analysis
-
+    - AST, IR, SSA, CFG, ICFG, dataflow, taint analysis
 
 ## Tools
 
@@ -40,6 +39,10 @@ Tools that implement the practices described in this note. Grouped by where they
 
 - **renovate** — automated dependency updates: fresh dependencies mean fewer known CVEs in the supply chain ([repo](https://github.com/renovatebot/renovate))
 
+### Vulnerability scanning
+
+- **grype** — vulnerability scanner for container images and filesystems; pairs with syft-generated SBOMs ([repo](https://github.com/anchore/grype))
+
 ### SAST
 
 - **semgrep** — lightweight static analysis based on pattern matching: rules are written as code snippets with metavariables, so custom checks are easy to write and read ([repo](https://github.com/semgrep/semgrep), [rules registry](https://semgrep.dev/explore))
@@ -48,10 +51,11 @@ Tools that implement the practices described in this note. Grouped by where they
 
 ## SBOM
 
-trivy
-syft
-cdxgen
+Software Bill of Materials — a machine-readable inventory of components in an artifact. Generators:
 
+- **trivy** — vulnerability and SBOM scanner for containers, filesystems and repositories; can emit CycloneDX/SPDX reports ([repo](https://github.com/aquasecurity/trivy))
+- **syft** — SBOM generator from container images and directories, with CycloneDX/SPDX output ([repo](https://github.com/anchore/syft))
+- **cdxgen** — CycloneDX SBOM generator with support for many languages and package managers ([repo](https://github.com/CycloneDX/cdxgen))
 
 ## Static analysis internals
 
@@ -63,7 +67,7 @@ cdxgen
 - **Dataflow analysis** — a family of static techniques that compute facts about how values propagate through the program over the CFG/ICFG: which definitions reach which uses (reaching definitions), where a variable is live (liveness), what constant a variable can hold (constant propagation). Formulated as fixpoint computation: facts are propagated along graph edges until nothing changes (monotone framework, worklist algorithm). In SAST it powers things like "variable used uninitialized", "null dereference possible", and is the foundation layer for taint analysis
 - **Taint analysis** — specialized dataflow analysis tracking "tainted" data: sources (entry points of untrusted input — HTTP params, DB reads, env vars) propagate taint through assignments, string operations, and function calls (ICFG call/return edges), until they reach sinks (dangerous operations — SQL query, command exec, file path, HTML output). If tainted data reaches a sink without passing through a sanitizer (escaping, parameterized queries), a vulnerability is reported (SQL injection, XSS, RCE, path traversal). This is the core engine of SAST vulnerability detection (CodeQL, Joern, semgrep Pro, Checkmarx, Fortify); rule quality comes down to a good source/sink/sanitizer model per framework
 
-### Tooling
+### Analysis tooling
 
 - **ssadump** — Go SSA-form builder/dump tool from `golang.org/x/tools/go/ssadump` (part of `golang.org/x/tools`): prints a Go program reconstructed into SSA form, function by function, with φ-nodes at control-flow merge points — the fastest way to see SSA on a real language without touching LLVM ([repo](https://pkg.go.dev/golang.org/x/tools/go/ssa))
 - **callgraph** — Go call graph construction tool from `golang.org/x/tools/cmd/callgraph`: builds and renders the interprocedural call graph of a Go program (via RTA or CHA algorithms), output as text, DOT (Graphviz) or numbered edges; a hands-on example of the call graph concept from the IR/ICFG entries above ([repo](https://pkg.go.dev/golang.org/x/tools/cmd/callgraph))
@@ -140,13 +144,22 @@ Protecting the software supply chain: build integrity, provability of origin, as
 
 ### SLSA (Supply-chain Levels for Software Artifacts)
 
-- Framework from OpenSSF (originally Google) that assesses the maturity of the artifact build process
-- Levels:
-    - **L0** — no guarantees, builds happen anywhere
-    - **L1** — provenance exists (build metadata), but unsigned
-    - **L2** — signed provenance, dedicated build infrastructure
-    - **L3** — isolated ephemeral environments, signing secret protection, non-repudiation
-- [Source](https://jfrog.com/learn/grc/slsa-framework/)
+- Framework from OpenSSF (originally Google) that assesses the maturity of the supply chain process
+- Since v1.0 the specification is split into **tracks**: each track measures one aspect and has its own levels, so progress in one area does not block another
+    - **Build track** — trustworthiness and completeness of artifact provenance
+    - **Source track** — trustworthiness of how a source revision was created (added in v1.2)
+- **Build track** — describes how trustworthy the provenance of an artifact is:
+    - **L0** — no requirements, represents the lack of SLSA
+    - **L1** — provenance exists (build platform, process, top-level inputs), may be unsigned
+    - **L2** — signed provenance generated by a hosted build platform on dedicated infrastructure; verification validates the signature
+    - **L3** — hardened build platform: runs cannot influence each other, signing secrets unavailable to build steps
+- **Source track** — describes trust in the source revision and the controls enforced on it:
+    - **L1** — version controlled: source lives in a modern VCS
+    - **L2** — history and provenance: branch history is continuous and immutable, the SCS issues source provenance attestations
+    - **L3** — continuous technical controls: technical controls on protected references are enforced and evidenced
+    - **L4** — two-party review: every change to protected branches is approved by two trusted persons
+- Levels are communicated with attestations: **provenance** (raw evidence) and **VSA** (verification summary attestation, the summarized verdict)
+- [Source](https://slsa.dev/spec/v1.2/), [tracks](https://slsa.dev/spec/v1.2/tracks), [v1.0 levels rationale](https://slsa.dev/spec/v1.0/levels)
 
 ### OpenSSF Scorecard
 
@@ -162,7 +175,7 @@ Protecting the software supply chain: build integrity, provability of origin, as
 - **CycloneDX / SPDX** — SBOM (Software Bill of Materials) formats
 - **GUAC** (Graph for Understanding Artifact Composition) — dependency graph analysis
 
-Relationship: SLSA defines "what the build should be", Scorecard — "how good the repository itself is". Scorecard can be used as a gate when choosing dependencies.
+Relationship: SLSA defines "how trustworthy provenance and source process should be", Scorecard — "how good the repository itself is". Scorecard can be used as a gate when choosing dependencies.
 
 ### Containers
 
@@ -191,49 +204,6 @@ Relationship: SLSA defines "what the build should be", Scorecard — "how good t
 
 - **OWASP Top 10** (OWASP)
     - Top 10 web application risks. The de facto starting point
-- **OWASP ASVS** (OWASP)
-    - Detailed application security requirements: 3 levels (basic → standard → advanced), ~130-180 controls
-    - Used for verification and pentesting
-
-### OWASP ASVS (Application Security Verification Standard)
-
-Open standard from OWASP — a detailed catalogue of security requirements and controls for verifying the security of web applications and APIs at the development and testing stages. Unlike [OWASP Top 10](#standards-and-checklists), which only names the most common risks, ASVS provides a granular checklist of verifiable requirements that an application "must meet".
-
-- **Purpose** — to serve as:
-    - A checklist for developers and architects when designing secure-by-default applications
-    - A basis for security code review, pentesting, and acceptance testing
-    - A reference for procurement and contracts (the customer can demand "ASVS Level 2 compliance")
-    - A baseline for secure CI/CD pipelines (requirements can be turned into automated tests)
-- **Structure** — the standard is divided into functional chapters, each containing numbered requirements:
-    - **V1** Architecture and Design
-    - **V2** Authentication
-    - **V3** Session Management
-    - **V4** Access Control
-    - **V5** Validation, Sanitization and Encoding
-    - **V6** Stored Cryptography
-    - **V7** Error Handling and Logging
-    - **V8** Data Protection
-    - **V9** Communications
-    - **V10** Malicious Code
-    - **V11** Business Logic
-    - **V12** Files and Resources
-    - **V13** API and Web Service
-    - **V14** Configuration
-- **Verification levels** — three cumulative levels, each inheriting the requirements of the previous one:
-    - **Level 1 — Opportunistic** — basic hygiene, the minimum that any application should meet; verifiable by penetration testing alone (no source access needed). Aligns with the OWASP Top 10.
-    - **Level 2 — Standard** — for applications handling sensitive data; requires defense-in-depth and a mix of design review, source review, and pentest.
-    - **Level 3 — Advanced** — for the highest-risk applications (finance, healthcare, critical infrastructure); full verification including architecture review, threat modeling, and deep testing of every control.
-- **How it relates to other documents**
-    - Extends and operationalizes **OWASP Top 10** by mapping each Top-10 risk to concrete ASVS requirements.
-    - Forms a pair with **OWASP MASVS** (Mobile Application Security Verification Standard) — the same approach adapted for mobile apps.
-    - Used alongside **OWASP Testing Guide (WSTG)** — ASVS says "what to verify", WSTG says "how to test it".
-    - Can be embedded into SDL (e.g., Microsoft SDL, NIST SSDF `PW` group) as the verification criteria for the "Verification" phase.
-    - Maps to **ISO/IEC 27034** trust levels and Application Security Controls (ASC), and to **NIST SSDF** `PW.6` "Review approved software components" and `RV.1` vulnerability response.
-- **Practical use**
-    - Turn each requirement into an automated test (unit, integration, or pipeline gate) — this is how ASVS becomes part of the Paved Road.
-    - Use the levels as acceptance criteria: the contract states "the application must pass ASVS L2", and the report shows which controls are met/missing.
-    - As a scope for [threat modeling](#threat-modeling): the requirements list helps check that countermeasures cover all the standard threats.
-- Current version: **ASVS 4.0.x** (the 4.0 line restructured the chapters and aligned them with the Top 10:2021). [Project page](https://owasp.org/www-project-application-security-verification-standard/), [PDF](https://github.com/OWASP/ASVS)
 - **OWASP API Security Top 10** (OWASP)
     - Top 10 API risks
 - **OWASP LLM Top 10** (OWASP)
@@ -259,6 +229,58 @@ Open standard from OWASP — a detailed catalogue of security requirements and c
     - Standards for automated code quality measurement (Security, Reliability, Maintainability, Performance)
 - **MISRA C/C++** (MISRA)
     - Secure coding standards for C/C++ (embedded, automotive)
+- **OWASP ASVS** (OWASP)
+    - Detailed application security requirements: 3 priority-based levels, ~350 requirements in 17 chapters
+    - Used for verification and pentesting
+
+### OWASP ASVS (Application Security Verification Standard)
+
+Open standard from OWASP — a detailed catalogue of security requirements and controls for verifying the security of web applications and APIs at the development and testing stages. Unlike [OWASP Top 10](#standards-and-checklists), which only names the most common risks, ASVS provides a granular checklist of verifiable requirements that an application "must meet".
+
+- **Purpose** — to serve as:
+    - A checklist for developers and architects when designing secure-by-default applications
+    - A basis for security code review, pentesting, and acceptance testing
+    - A reference for procurement and contracts (the customer can demand "ASVS Level 2 compliance")
+    - A baseline for secure CI/CD pipelines (requirements can be turned into automated tests)
+    - A basis for secure development training (positive mechanisms instead of "top 10 of what not to do")
+- **Structure (5.0)** — ~350 requirements divided into 17 chapters, each chapter further divided into sections:
+    - **V1** Encoding and Sanitization
+    - **V2** Validation and Business Logic
+    - **V3** Web Frontend Security
+    - **V4** API and Web Service
+    - **V5** File Handling
+    - **V6** Authentication
+    - **V7** Session Management
+    - **V8** Authorization
+    - **V9** Self-contained Tokens
+    - **V10** OAuth and OIDC
+    - **V11** Cryptography
+    - **V12** Secure Communication
+    - **V13** Configuration
+    - **V14** Data Protection
+    - **V15** Secure Coding and Architecture
+    - **V16** Security Logging and Error Handling
+    - **V17** WebRTC
+- **Documentation requirements** — each chapter may start with a section of documentation requirements: the organization must document its security decisions (allowed file types, permissions model, session rules), and those decisions are verified separately from the implementation. This keeps requirements flexible instead of prescriptive
+- **Verification levels** — three priority-based, cumulative levels; to comply with a level you must meet all requirements of that level and the ones below it:
+    - **Level 1** — ~20% of requirements: critical, first-layer-of-defense controls against common attacks. The minimum starting point; not necessarily verifiable by black-box pentesting alone
+    - **Level 2** — ~50% of requirements: most applications should target this level; less common attacks or protections that need preconditions; L2 compliance means implementing ~70% of all requirements
+    - **Level 3** — ~30% of requirements: defense-in-depth and hard-to-implement controls; the goal for the highest-risk applications (finance, healthcare, critical infrastructure)
+    - The level for an application is chosen by the organization based on its own risk analysis, not prescribed by the standard
+- **Requirement identifiers** — `<chapter>.<section>.<requirement>`, e.g. `1.2.5`; a stable reference must include the version: `v5.0.0-1.2.5`
+- **Release strategy** — `Major.Minor.Patch`: a major release reorganizes everything and renumbers requirements, a minor one adds/removes requirements keeping numbering, a patch one only removes or relaxes requirements
+- **How it relates to other documents**
+    - Extends and operationalizes **OWASP Top 10** by mapping each Top-10 risk to concrete ASVS requirements.
+    - Forms a pair with **OWASP MASVS** (Mobile Application Security Verification Standard) — the same approach adapted for mobile apps.
+    - Used alongside **OWASP Testing Guide (WSTG)** — ASVS says "what to verify", WSTG says "how to test it"; implementation guidance lives in the **OWASP Cheat Sheet Series**.
+    - Can be embedded into SDL (e.g., Microsoft SDL, NIST SSDF `PW` group) as the verification criteria for the "Verification" phase.
+    - Maps to **ISO/IEC 27034** trust levels and Application Security Controls (ASC), and to **NIST SSDF** `PW.6` "Review approved software components" and `RV.1` vulnerability response.
+- **Practical use**
+    - Turn each requirement into an automated test (unit, integration, or pipeline gate) — this is how ASVS becomes part of the Paved Road.
+    - Use the levels as acceptance criteria: the contract states "the application must pass ASVS L2", and the report shows which controls are met/missing.
+    - As a scope for [threat modeling](#threat-modeling): the requirements list helps check that countermeasures cover all the standard threats.
+    - Fork the standard per organization: drop irrelevant chapters (WebRTC, OAuth, GraphQL), keep traceability of requirement IDs
+- Current version: **ASVS 5.0.0** (published 30 May 2025; full rework of chapters, priority-based levels, documentation requirements). [Project page](https://owasp.org/www-project-application-security-verification-standard/), [repo](https://github.com/OWASP/ASVS), [PDF](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/OWASP_Application_Security_Verification_Standard_5.0.0_en.pdf)
 
 ## Threat modeling
 
@@ -334,7 +356,7 @@ Key difference from STRIDE: PASTA starts from business impact and simulates real
 - **OCTAVE** — organizational, self-directed risk/threat assessment (also listed under risk management)
 - **MITRE ATT&CK / CAPEC** — knowledge bases of adversary tactics, techniques, and attack patterns used as input for threat analysis
 
-### Tooling
+### Threat modeling tooling
 
 - Microsoft Threat Modeling Tool — DFD-based, STRIDE-per-element, free
 - OWASP Threat Dragon — open-source, DFD + STRIDE/LINDDUN, web and desktop
@@ -343,55 +365,77 @@ Key difference from STRIDE: PASTA starts from business impact and simulates real
 
 ## Risk management
 
-- Calculation
-    - The amount of risk = the probability of the event * the amount of damage
-    - Probability of an event = the probability of a threat * the magnitude of the vulnerability
-    - ALE = SLE * ARO
-- Vulnerability registries
-    - CVE (Common Vulnerabilities and Exposures) — publicly disclosed security flaws
-    - CWE (Common Weakness Enumeration) — catalog of common software weakness types
-- Risk analysis
-    1. Asset identification — identify all assets within the system scope
-    2. Asset valuation — determine the criticality and value of each asset
-    3. Threat identification — identify potential threats to each asset
-    4. Vulnerability identification — identify weaknesses in the security controls
-    5. Risk probability and impact assessment — evaluate the likelihood of threats and their business impact
-    6. Cost assessment — estimate potential damage costs and the cost of security measures
-    7. Recommendation generation — produce prioritized recommendations for risk mitigation
-- Risk assessment
-    - CVSS (Common Vulnerability Scoring System) — open standard for scoring vulnerability severity (0–10)
-- Approaches to risk analysis
-    - Qualitative analysis
-        - Risk — identified risk item
-        - Description — nature and context of the risk
-        - Probability — likelihood of occurrence
-        - Impact — consequences if realized
-        - Result — overall risk level (e.g., low, medium, high)
-        - Risk mitigation measures — actions to reduce or eliminate the risk
-    - Quantitative analysis
-        - Methods
-            - Quantitative risk indicators
-                - ALE (Annual Loss Expectancy) — SLE × ARO
-                - SLE (Single Loss Expectancy) — asset value × exposure factor
-                - EF (Exposure Factor) — percentage of asset loss from a single incident
-                - ARO (Annualized Rate of Occurrence) — expected frequency of incidents per year
-            - Static analysis
-                - Trend Analysis — examining data over time to predict future patterns
-                - Regression analysis — modeling relationships between variables
-                - Time series analysis — analyzing time-ordered data points
-                - Bayesian analysis — updating probabilities as new evidence emerges
-            - The Monte-Carlo — simulating risk outcomes through random sampling
-    - Combined analysis
-        - OCTAVE (Operationally Critical Threat, Asset, and Vulnerability Evaluation) — self-directed risk assessment methodology
-        - FAIR (Factor Analysis of Information Risk) — quantitative risk analysis taxonomy
-        - RMF (NIST Risk Management Framework) — structured risk management process (categorize, select, implement, assess, authorize, monitor)
-        - ISO/IEC 27005 — international standard for information security risk management
-        - ENISA Risk Management Framework — European framework for risk assessment and management
-        - COBIT (Control Objectives for Information and Related Technologies) — IT governance and management framework
-        - Risk IT Framework — IT risk management extension to COBIT
-        - ISO 31000 — international standard for generic risk management
-- Information Security Architecture
-    - access control mechanisms
-    - threat monitoring and management systems
-    - data protection measures
-    - measures to comply with regulatory requirements
+### Risk calculation
+
+- The amount of risk = the probability of the event × the amount of damage
+- Probability of an event = the probability of a threat × the magnitude of the vulnerability
+- ALE = SLE × ARO
+
+### Vulnerability registries
+
+- **CVE** (Common Vulnerabilities and Exposures) — publicly disclosed security flaws
+- **CWE** (Common Weakness Enumeration) — catalog of common software weakness types
+
+### Risk analysis process
+
+1. Asset identification — identify all assets within the system scope
+2. Asset valuation — determine the criticality and value of each asset
+3. Threat identification — identify potential threats to each asset
+4. Vulnerability identification — identify weaknesses in the security controls
+5. Risk probability and impact assessment — evaluate the likelihood of threats and their business impact
+6. Cost assessment — estimate potential damage costs and the cost of security measures
+7. Recommendation generation — produce prioritized recommendations for risk mitigation
+
+### Risk assessment
+
+- **CVSS** (Common Vulnerability Scoring System) — open standard for scoring vulnerability severity (0–10)
+
+### Qualitative analysis
+
+The risk is described by a set of qualitative attributes:
+
+| Attribute | Description |
+| --- | --- |
+| Risk | identified risk item |
+| Description | nature and context of the risk |
+| Probability | likelihood of occurrence |
+| Impact | consequences if realized |
+| Result | overall risk level (e.g. low, medium, high) |
+| Risk mitigation measures | actions to reduce or eliminate the risk |
+
+### Quantitative analysis
+
+Quantitative risk indicators:
+
+| Metric | Formula / meaning |
+| --- | --- |
+| **ALE** (Annual Loss Expectancy) | SLE × ARO |
+| **SLE** (Single Loss Expectancy) | asset value × exposure factor |
+| **EF** (Exposure Factor) | percentage of asset loss from a single incident |
+| **ARO** (Annualized Rate of Occurrence) | expected frequency of incidents per year |
+
+Static analysis methods:
+
+- **Trend analysis** — examining data over time to predict future patterns
+- **Regression analysis** — modeling relationships between variables
+- **Time series analysis** — analyzing time-ordered data points
+- **Bayesian analysis** — updating probabilities as new evidence emerges
+- **Monte Carlo** — simulating risk outcomes through random sampling
+
+### Combined analysis
+
+- **OCTAVE** (Operationally Critical Threat, Asset, and Vulnerability Evaluation) — self-directed risk assessment methodology
+- **FAIR** (Factor Analysis of Information Risk) — quantitative risk analysis taxonomy
+- **RMF** (NIST Risk Management Framework) — structured risk management process (categorize, select, implement, assess, authorize, monitor)
+- **ISO/IEC 27005** — international standard for information security risk management
+- **ENISA Risk Management Framework** — European framework for risk assessment and management
+- **COBIT** (Control Objectives for Information and Related Technologies) — IT governance and management framework
+- **Risk IT Framework** — IT risk management extension to COBIT
+- **ISO 31000** — international standard for generic risk management
+
+### Information security architecture
+
+- Access control mechanisms
+- Threat monitoring and management systems
+- Data protection measures
+- Measures to comply with regulatory requirements
