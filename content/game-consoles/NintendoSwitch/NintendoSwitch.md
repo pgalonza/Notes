@@ -10,7 +10,6 @@ description: "Nintendo Switch information about CFW, payloads, homebrew, modchip
 * [Gbatemp](https://gbatemp.net/forums/nintendo-switch.283/)
 * [4pda](https://4pda.to/forum/index.php?showtopic=900987)
 * [SwitchBrew](https://switchbrew.org/wiki/Main_Page)
-* [Jits](https://jits.site/)
 * [GameBrew](https://www.gamebrew.org/wiki/List_of_Switch_homebrew_applications)
 ---
 * RCM - Recovery Mode allows Nintendo to send the switch commands. [GitHub](https://github.com/NVIDIA/tegrarcm)
@@ -31,7 +30,6 @@ description: "Nintendo Switch information about CFW, payloads, homebrew, modchip
 * QuickNTP - Tesla plugin to sync time with NTP servers. [GitHub](https://github.com/nedex/QuickNTP)
 * sys-ftpd - FTP server as a background service (sysmodule). [GitHub](https://github.com/cathery/sys-ftpd)
 * ReverseNX-RT - alternative version of ReverseNX that can switch between handheld and docked mode in Real Time. [GitHub](https://github.com/masagrator/ReverseNX-RT)
-* sys-botbase - sys-module that allows users to remote control their switch via sockets as well as read and write to a games memory. [GitHub](https://github.com/olliz0r/sys-botbase)
 
 ### Tesla Overlay System
 
@@ -63,15 +61,12 @@ Unoffical software
 * nx-hbloader - host process for loading Homebrew NROs. [GitHub](https://github.com/switchbrew/nx-hbloader)
 * 90DNS Tester - simple homebrew application to test DNS. [GitHub](https://github.com/meganukebmp/Switch_90DNS_tester/)
 * Goldleaf - multipurpose homebrew tool. [GitHub](https://github.com/XorTroll/Goldleaf)
-* Linkalho - homebrew app that will link NNID accounts offline. [GitHub](https://github.com/rdmrocha/linkalho)
 * DBI - install NSP, NSZ, XCI and XCZ from various sources. [GitHub](https://github.com/rashevskyv/dbi)
 * Awoo-Installer - install NSP, NSZ, XCI and XCZ. [GitHub](https://github.com/dragonflylee/Awoo-Installer)
 * Haku33 - perform a hard reset. [GitHub](https://github.com/StarDustCFW/Haku33)
 * Goldleaf - multipurpose homebrew tool. [GitHub](https://github.com/XorTroll/Goldleaf)
 * nso-icon-tool - allows you to create user icons like NSO. [GitHub](https://github.com/dslatt/nso-icon-tool/)
 * switch-ezremote-client - File Manager application that allows you to connect the Switch to remote FTP, SMB, WebDAV servers to transfer and manage files. [GitHub](https://github.com/cy33hc/switch-ezremote-client)
-* PPSSPP - PSP emulator. [Site](https://www.ppsspp.org/legacybuilds/)
-* RetroArch - advanced features like shaders, netplay, rewinding, next-frame response times, runahead, machine translation, blind accessibility features, and more! [Site](https://www.retroarch.com/?page=platforms)
 * SimpleModManager - SimpleModManager is an homebrew app. [GitHub](https://github.com/nadrino/SimpleModManager)
 * SimpleModDownloader - homebrew which downloads mods from gamebanana. [GitHub](https://github.com/PoloNX/SimpleModDownloader)
 ---
@@ -81,6 +76,14 @@ Unoffical software
 * switch-tools - SP forwarder creator. [GitHub](https://github.com/TooTallNate/switch-tools/tree/main)
 * Switch Homebrew Development - [Gbatemp](https://gbatemp.net/threads/switch-homebrew-development.507284/)
 * nx.js - JavaScript runtime for homebrew applications [GitHub](https://github.com/TooTallNate/nx.js)
+
+Emulators
+
+* Vista - playStation Vita games. [GitHub](https://github.com/aks796/Vista)
+* autorun - play Windows PC games. [GitHub](https://github.com/autorunhq/autorun)
+* android32 - runtime for running 32-bit Android games. [GitHub](https://github.com/aks796/android32)
+* PPSSPP - PSP emulator. [Site](https://www.ppsspp.org/legacybuilds/)
+* RetroArch - advanced features like shaders, netplay, rewinding, next-frame response times, runahead, machine translation, blind accessibility features, and more! [Site](https://www.retroarch.com/?page=platforms)
 
 ## Firmware
 
@@ -95,37 +98,31 @@ Unoffical software
 
 * Hekate - bootloader with GUI and many features. [GitHub](https://github.com/CTCaer/hekate)
 * hekate_boot_dat -create a SX boot.dat from hekate[GitHub](https://github.com/mondul/hekate_boot_dat)
-* ArgonNX-SE - GUI payload chainloader. [GitHub](https://github.com/Storm21CH/ArgonNX-SE)
 
 ### Custom
 
 * **Evaron-AIO** - sall-in-one build based on existing CFWS. [GitHub](https://github.com/pgalonza/Evaron-AIO)
-* DeepSea - the new All-in-One CFW package. [GitHub](https://github.com/Team-Neptune/DeepSea)
 * Ultra - [GitHub](https://github.com/Ultra-NX/Ultra)
+* Nexus-USB-HATS - [GitHub](https://github.com/TR4UNEXUS/Nexus-USB-HATS)
 * NX-Venom - the ultimate bundle for overclocking. [GitHub](https://github.com/CatcherITGF/NX-Venom)
-* Kefir - [Bitbucket](https://bitbucket.org/kefir-switch/kefir/src/master/)
-* Hats - pack containing the latest version of Hekate, Atmosphere and its Signature Patches. [Telegram](https://t.me/HATSPACK), [Mediafire](https://www.mediafire.com/folder/ydsbtw60docxu/HATS)
 * Santa-Claus - [Site](https://santa-atmo.ru/nintendo-switch/)
 * NeXT - another AIO Pack. [Codeberg](https://codeberg.org/vampitech/NeXT)
 * 4IFIR - ultimate CFW for overlocking. [GitHub](https://github.com/rashevskyv/4IFIR?tab=readme-ov-file#)
-* 5IFIR - like 4IFIR for semi-stock [GitHub](https://github.com/k1gs/5ifir)
-* Switch OC Suite - Overclocking suite. [GitHub](https://github.com/hanai3Bi/Switch-OC-Suite)
 * GNX - Brazilian All-in-One CFW package. [GitHub](https://github.com/vncsmnl/GNX)
 * ShallowSea - AIO CFW package for the. [Codeberg](https://codeberg.org/carcaschoi/Shallowsea)
 * SX OS - Features like the XCI Loader require an SX OS license.
-* Arquivos-JNX - additional file. [GitHub](https://github.com/JuniorPassos/Arquivos-JNX)
 ---
 * Kefir Updater - update your CFW, sigpatches, cheat codes, firmwares and more. [GitHub](https://github.com/rashevskyv/kefir-updater)
 * AIO-Switch-Updater - update your CFW, cheat codes, firmwares and more. [GitHub](https://github.com/HamletDuFromage/aio-switch-updater)
 * AtmoPackUpdater - homebrew which update your CFW/Firmware/Homebrews/Sigpatches. [GitHub](https://github.com/PoloNX/AtmoPackUpdater)
 * emuMMC - SDMMC driver replacement for Nintendo's Filesystem Services. [GitHub](https://github.com/m4xw/emuMMC)
-* [sigmapatches](https://sigmapatches.su/)
 
 ### Atmosphere
 
 * Atmosphere - [GitHub](https://github.com/Atmosphere-NX/Atmosphere)
 * **ns-Atmosphere** - custom atmosphere with including from fork changes and reverting controversial changes. [GitHub](https://github.com/pgalonza/ns-Atmosphere)
 * Kefirosphere - fork of Atmosphère. [GitHub](https://github.com/rashevskyv/Kefirosphere)
+* xenosphere - Atmosphère, extended: for PS Vita, 3DS, Windows and Android software on the Switch. [GitHub](https://github.com/aks796/xenosphere)
 ---
 * KIP - Kernel Initial Processes
 
@@ -150,11 +147,9 @@ Atmosphere > 1.7.0
 * SHA-256 hashes on FS patches - [Gbatemp](https://gbatemp.net/threads/info-on-sha-256-hashes-on-fs-patches.581550/)
 * How work Load patch - [Gbatemp](https://gbatemp.net/threads/how-to-create-your-own-sigpatches.616288/post-10449915)
 ---
-* [sigmapatches](https://sigmapatches.su/)
 * [Sigpatches for Atmosphere](https://gbatemp.net/threads/sigpatches-for-atmosphere-hekate-fss0-fusee-package3.571543/)
 * **ns-sys-patch** - fork of sys-patch. [GitHub](https://github.com/pgalonza/ns-sys-patch/)
 * sys-patch - system module for patches(SigPatche) fs, es, ldr and nifm on boot.[Gbatemp](https://gbatemp.net/threads/sys-patch-sysmod-that-patches-on-boot.633517/), [GitFlic](https://gitflic.ru/project/impeeza/sys-patch),[GitFlic](https://gitflic.ru/project/fckn/sys-patch)
-* sigpatch-updater - [Bitbucket](https://bitbucket.org/e1ite007/sigpatch-updater/src/master/)
 
 #### IPS patch
 
