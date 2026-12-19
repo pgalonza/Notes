@@ -7,163 +7,163 @@ summary: "A curated reference of essential Linux tools, from tmux and rsync to m
 
 {{< toc >}}
 
-* **tmux** - terminal multiplexer.
-* **rsync** - a fast, versatile, remote (and local) file-copying tool.
-* **lsof** - show list open files.
-* **dstat** - versatile tool for generating system resource statistics.
-* **xrdp** -  a RDP server.
-* **PWGEN** - generate pronounceable passwords.
-* **MAKEPASSWD** - generate and/or encrypt passwords.
-* **aspell** - interactive spell checker
-* **hunspell** - spell checker, stemmer and morphological analyzer.
-* **screenfetch** - fetches system/theme information in. terminal for Linux desktop screenshots.
-* **strings** - print the sequences of printable characters in files.
-* **sshpass** - noninteractive ssh password provider.
-* **neofetch** - displays information about your operating system, software and hardware in an aesthetic and visually pleasing way.
-* **xsel/xclip** - command line interface to the X11 clipboard.
-* **jq** - command-line JSON processor.
-* **rkhunter** - RootKit Hunter.
-* **chkrootkit** - RootKit Hunter.
-* **qrencode** - encode input data in a QR Code and save as a PNG image.
-* **taskset** - set or retrieve a process's CPU affinity.
-* **tr** - translate or delete characters.
-* **exec** - execute command in current process.
-* **eval** - evaluate the specified commands.
-* **tee** - read from standard input and write to standard output and files.
-* **script** - record the terminal session.
-* **expect** - programmed dialogue with interactive programs.
-* **xdotool** - X11 automation tool.
-* **wait** - wait for jobs to complete.
-* **tty-share** - share terminal.
-* **envsubst** - substitutes environment variables in shell format strings.
-* **fwupd** - firmware update tool.
-* **mktemp** - create a temporary file or directory.
-* **flock** - manage locks from shell scripts.
-* **enable** - enable and disable shell builtins.
-* **lastb** - show last logged users.
-* **ttyd** - share terminal in web.
-* **findmnt** - find a filesystems.
-* **setsid** - run a program in a new session.
-* **sleuthkit** - forensics tools for investigate volume and file system.
-* **comm** - compare two sorted files line by line.
-* **auditctl** - a utility to assist controlling the kernel's audit system.
-* **inotifywait** - monitor filesystem change events.
-* **getcap** - display the capabilities of a file.
-* **notify-send** - send desktop notifications.
+## General
+
+- **tmux** — terminal multiplexer.
+- **rsync** — a fast, versatile, remote (and local) file-copying tool.
+- **lsof** — list open files.
+- **dstat** — versatile tool for generating system resource statistics.
+- **xrdp** — an RDP server.
+- **PWGEN** — generate pronounceable passwords.
+- **MAKEPASSWD** — generate and/or encrypt passwords.
+- **aspell** — interactive spell checker.
+- **hunspell** — spell checker, stemmer and morphological analyzer.
+- **screenfetch** — fetch system/theme information in a terminal for Linux desktop screenshots.
+- **strings** — print the sequences of printable characters in files.
+- **sshpass** — noninteractive ssh password provider.
+- **neofetch** — displays information about your operating system, software and hardware in an aesthetic and visually pleasing way.
+- **xsel/xclip** — command line interface to the X11 clipboard.
+- **jq** — command-line JSON processor.
+- **rkhunter** — RootKit Hunter.
+- **chkrootkit** — RootKit Hunter.
+- **qrencode** — encode input data in a QR Code and save as a PNG image.
+- **taskset** — set or retrieve a process's CPU affinity.
+- **tr** — translate or delete characters.
+- **exec** — execute a command in the current process.
+- **eval** — evaluate the specified commands.
+- **tee** — read from standard input and write to standard output and files.
+- **script** — record the terminal session.
+- **expect** — programmed dialogue with interactive programs.
+- **xdotool** — X11 automation tool.
+- **wait** — wait for jobs to complete.
+- **tty-share** — share terminal.
+- **envsubst** — substitute environment variables in shell format strings.
+- **fwupd** — firmware update tool.
+- **mktemp** — create a temporary file or directory.
+- **flock** — manage locks from shell scripts.
+- **enable** — enable and disable shell builtins.
+- **lastb** — show last logged users.
+- **ttyd** — share terminal in web.
+- **findmnt** — find a filesystem.
+- **setsid** — run a program in a new session.
+- **sleuthkit** — forensics tools to investigate volumes and file systems.
+- **comm** — compare two sorted files line by line.
+- **auditctl** — a utility to assist controlling the kernel's audit system.
+- **inotifywait** — monitor filesystem change events.
+- **getcap** — display the capabilities of a file.
+- **notify-send** — send desktop notifications.
 
 ## CPU
 
-* **chcpu** - configure CPUs.
-* **nproc** - print the number of processing units available.
+- **chcpu** — configure CPUs.
+- **nproc** — print the number of processing units available.
 
 ## RAM
 
-* **vmstat** - report virtual memory statistics.
-* **zram** -  linux kernel feature and userspace tools for creating compressible RAM-based block devices.
-* **valgrind** - instrumentation framework for building dynamic analysis tools.
+- **vmstat** — report virtual memory statistics.
+- **zram** — Linux kernel feature and userspace tools for creating compressible RAM-based block devices.
+- **valgrind** — instrumentation framework for building dynamic analysis tools.
 
 ## Monitoring
 
-* **iostat(sysstat)** - report (CPU) statistics and I/O statistics for devices, partitions and NFS.
-* **htop** - interactive process viewer.
-* **atop** - AT Computing's System & Process Monitor.
-* **tcptrack** - monitor TCP connections on the network.
-* **trafshow** - full screen show network traffic.
-* **ifstat** - report InterFace statistics.
-* **iftop** - display bandwidth usage on an interface by host.
-* **ioping** - simple disk I/O latency monitoring tool.
-* **iptraf** - interactive Colorful IP LAN Monitor.
-* **nload** - displays the current network usage.
-* **nethogs** - net top tool grouping bandwidth per process.
-* **bmon** - portable bandwidth monitor and rate estimator.
-* **bwm-ng** - a live bandwidth monitor for network and disk io.
-* **fswatch** - file change monitoring tool.
-* **ttop** - system monitoring tool.
+- **iostat (sysstat)** — report (CPU) statistics and I/O statistics for devices, partitions and NFS.
+- **htop** — interactive process viewer.
+- **atop** — AT Computing's System & Process Monitor.
+- **tcptrack** — monitor TCP connections on the network.
+- **trafshow** — full screen show network traffic.
+- **ifstat** — report interface statistics.
+- **iftop** — display bandwidth usage on an interface by host.
+- **ioping** — simple disk I/O latency monitoring tool.
+- **iptraf** — interactive colorful IP LAN monitor.
+- **nload** — displays the current network usage.
+- **nethogs** — net top tool grouping bandwidth per process.
+- **bmon** — portable bandwidth monitor and rate estimator.
+- **bwm-ng** — a live bandwidth monitor for network and disk I/O.
+- **fswatch** — file change monitoring tool.
+- **ttop** — system monitoring tool.
 
 ## Processes
 
-* **pidof** - find the process ID of a running program.
-* **fuser** - find processes using files or sockets.
+- **pidof** — find the process ID of a running program.
+- **fuser** — find processes using files or sockets.
 
 ## Environment
 
-* **env** - run a program in a modified environment.
-* **setenv** - change or add an environment variable.
-* **export** - set the export attribute for variables.
-* **set** - display and change shell variables.
+- **env** — run a program in a modified environment.
+- **setenv** — change or add an environment variable.
+- **export** — set the export attribute for variables.
+- **set** — display and change shell variables.
 
 ## Recovery
 
-* **testdisk** - recovery software.
-* **photorec** - recovery software.
+- **testdisk** — recovery software.
+- **photorec** — recovery software.
 
 ## Network
 
-* **iPerf** - perform network throughput tests.
-* **wget** - the non-interactive network downloader.
-* **curl** - transfer data from or to a server.
-* **tcpdump** - dump traffic on a network.
-* **tshark** - dump and analyze network traffic.
-* **mtr** - a network diagnostic tool.
+- **iperf** — perform network throughput tests.
+- **wget** — the non-interactive network downloader.
+- **curl** — transfer data from or to a server.
+- **tcpdump** — dump traffic on a network.
+- **tshark** — dump and analyze network traffic.
+- **mtr** — a network diagnostic tool.
 
 ## Disk
 
-* **fio** - flexible I/O tester.
-* **cfdisk** - display and manipulate a disk partition table.
-* **nvme-cli** -  storage command line interface utility.
+- **fio** — flexible I/O tester.
+- **cfdisk** — display and manipulate a disk partition table.
+- **nvme-cli** — storage command line interface utility.
 
 ## SIP
 
-* **sipp** - SIP testing tool and traffic generator.
-* **sngrep** - SIP Messages flow viewer.
+- **sipp** — SIP testing tool and traffic generator.
+- **sngrep** — SIP messages flow viewer.
 
-## SHELL
+## Shell
 
-* **fish** - friendly interactive shell.
-* **fzf** - general-purpose command-line fuzzy finder.
-* **whiptail** - display dialog boxes from shell scripts.
+- **fish** — friendly interactive shell.
+- **fzf** — general-purpose command-line fuzzy finder.
+- **whiptail** — display dialog boxes from shell scripts.
 
 ## Android
 
-* **adb** - Android Debug Bridge.
-* **fastboot** - Android Fastboot.
-* **[scrcpy](https://github.com/Genymobile/scrcpy)** - display and control your Android device.
-* **[localdesktop](https://localdesktop.github.io/)** - run Linux GUI apps on Android.
+- **adb** — Android Debug Bridge.
+- **fastboot** — Android Fastboot.
+- **[scrcpy](https://github.com/Genymobile/scrcpy)** — display and control your Android device.
+- **[localdesktop](https://localdesktop.github.io/)** — run Linux GUI apps on Android.
 
 ## Utilities
 
-* **simple-http-server** - serve files via HTTP (`python -m SimpleHTTPServer` or `python3 -m http.server`).
-* **uuidgen** - create a new UUID value.
-* **nginx** - HTTP and reverse proxy server.
-* **ldconfig** - configure dynamic linker run-time bindings.
-* **man** - display system reference manual pages.
-* **tree** - display directory tree.
+- **simple-http-server** — serve files via HTTP (`python -m SimpleHTTPServer` or `python3 -m http.server`).
+- **uuidgen** — create a new UUID value.
+- **ldconfig** — configure dynamic linker run-time bindings.
+- **man** — display system reference manual pages.
+- **tree** — display directory tree.
 
 ## Chromium
 
-* **chromium** - open-source web browser.
+- **chromium** — open-source web browser.
 
 ```bash
 # Proxy
 chromium --proxy-server="socks://host:9050"
 
 # Discards page
-browser://discards
 chrome://discards
 
 # Task manager
 Shift + ESC
 
-# Chrome Flags
-browser://flags/
+# Chrome flags
+chrome://flags/
 
 # GPU information
-browser://gpu/
+chrome://gpu/
 ```
 
 ## Ffmpeg
 
-* **ffmpeg** - multimedia framework.
+- **ffmpeg** — multimedia framework.
 
 ```bash
 # Video from RTSP
@@ -182,7 +182,7 @@ done
 
 ## Youtube-dl / yt-dlp
 
-* **youtube-dl / yt-dlp** - download videos from YouTube and other sites.
+- **youtube-dl / yt-dlp** — download videos from YouTube and other sites.
 
 ```bash
 # Best video
@@ -197,7 +197,7 @@ youtube-dl -F 'url'
 
 ## Sox
 
-* **sox** - Sound eXchange, audio processing tool.
+- **sox** — Sound eXchange, audio processing tool.
 
 ```bash
 # Convert to VoIP format
@@ -208,7 +208,7 @@ sox -V vm-intro.wav -r 8000 -c 1 -t gsm vm-intro.gsm
 
 ## Benchmark
 
-* **fio** - flexible I/O tester.
+- **fio** — flexible I/O tester.
 
 ```bash
 # Read
@@ -223,7 +223,7 @@ fio --randrepeat=1 --ioengine=libaio --direct=1 --gtod_reduce=1 --name=test --fi
 
 ## Curl
 
-* **curl** - transfer data from or to a server.
+- **curl** — transfer data from or to a server.
 
 ```bash
 # REST API get
@@ -238,7 +238,7 @@ curl --location --remote-name https://<url to file>
 
 ## QEMU
 
-* **qemu** - generic and open source machine emulator and virtualizer.
+- **qemu** — generic and open source machine emulator and virtualizer.
 
 ```bash
 # LiveUSB
@@ -247,16 +247,16 @@ qemu-system-x86_64 -hda /dev/sdX
 
 ## Kubectl
 
-* **kubectl** - Kubernetes command-line tool.
+- **kubectl** — Kubernetes command-line tool.
 
 ```bash
 # Network utils
 kubectl run -it --rm --image amouat/network-utils test bash
 ```
 
-## Scl
+## SCL
 
-* **scl** - Software Collections tool.
+- **scl** — Software Collections tool.
 
 ```bash
 # Activate python environment
@@ -265,7 +265,7 @@ scl enable rh-python<version_number> bash
 
 ## Man
 
-* **man** - display system reference manual pages.
+- **man** — display system reference manual pages.
 
 ```bash
 # Description of the filesystem hierarchy
@@ -277,7 +277,7 @@ man ascii
 
 ## Certbot
 
-* **certbot** - automatic certificate management from Let's Encrypt.
+- **certbot** — automatic certificate management from Let's Encrypt.
 
 ```bash
 # Create certificate
@@ -287,7 +287,7 @@ certbot certonly --config ./certbot.ini --email <e-mail address> --work-dir </va
 certbot renew --work-dir </var/lib/letsencrypt> --config-dir <where save data>
 ```
 
-_certbot.ini_
+_certbot.ini_:
 
 ```text
 authenticator = standalone
