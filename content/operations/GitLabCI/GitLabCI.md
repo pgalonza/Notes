@@ -6,50 +6,71 @@ description: "GitLab CI notes"
 
 {{< toc >}}
 
+## Blocks
+
+### Ansible
+
+```yml
+variables:
+  ANSIBLE_VERBOSITY: <>
+  ANSIBLE_RUN_TAGS: <>
+  ANSIBLE_SKIP_TAGS: <>
+  PLAYBOOK_NAME: <>
+  LIMIT: <>
+
+.ansible:
+  script:
+    - ansible-playbook -i "inventory/${CI_ENVIRONMENT}/hosts.yml" ${LIMIT:+--limit "$LIMIT"} "${PLAYBOOK_NAME:-${CI_PROJECT_NAME}-deploy.yml}"
+```
+
 ## Shell executor
 
-### Add new runner for project
+### Add a new runner for a project
 
-Create runner for project
+Copy the runner binary under a project-specific name:
 
 ```bash
 cp gitlab-runner /usr/bin/gitlab-runner-<project_name>
 chmod 755 /usr/bin/gitlab-runner-<project_name>
 ```
 
-Create user
+Create a dedicated user:
 
 ```bash
 sudo useradd --comment 'GitLab Runner' --create-home <project_name>-build --shell /bin/bash
 ```
 
-Check user
+Check the user:
 
 ```bash
 sudo su - <project_name>-build
 ```
 
-Install gitlab runner
+Install the runner as a service:
 
 ```bash
-gitlab-runner-<project_name> install --user=<project_name>-build --working-directory=/home/<project_name>-build --service gitlab-runner-<project_name> --config /etc/gitlab-runner/gitlab-runner-<project_name>.toml
+gitlab-runner-<project_name> install \
+  --user=<project_name>-build \
+  --working-directory=/home/<project_name>-build \
+  --service gitlab-runner-<project_name> \
+  --config /etc/gitlab-runner/gitlab-runner-<project_name>.toml
 ```
 
-Register runner
+Register the runner:
 
 ```bash
 gitlab-runner-<project_name> register --config /etc/gitlab-runner/gitlab-runner-<project_name>.toml
 ```
 
-Start runner
+Start the runner:
 
 ```bash
 systemctl start gitlab-runner-<project_name>
 ```
 
-### Ansible
+### SSH keys
 
-SSH key
+SSH key preparation for jobs:
 
 ```yml
 script:
@@ -61,7 +82,7 @@ script:
   - chmod 644 ~/.ssh/known_hosts
 ```
 
-SSH key no docker
+SSH key without Docker (stop the agent in `after_script`):
 
 ```yml
 script:
@@ -80,7 +101,7 @@ after_script:
 
 [Information from](https://edu.eversecure.ru/devsecops)
 
-Pipeline only on merge request
+Run the pipeline only on merge requests:
 
 ```yaml
 workflow:
@@ -93,22 +114,23 @@ workflow:
 
 ## Docker executor
 
-Capabilities
+Capabilities:
 
-- CAP_DAC_OVERRIDE
-- CAP_CHOWN
-- CAP_FOWNER
+- `CAP_DAC_OVERRIDE`
+- `CAP_CHOWN`
+- `CAP_FOWNER`
 
 ## Troubleshooting
 
-Skipping cache extraction due to empty cache
-_config.toml_
+### Skipping cache extraction due to empty cache
+
+_config.toml_:
 
 ```toml
 cache_dir =
 ```
 
-Value type file
+### Value type file
 
 ```toml
 open(file_name, encoding='utf-8-sig')
