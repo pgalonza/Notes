@@ -5,51 +5,116 @@ description: "Essential Linux file operations: encoding conversion, file type de
 summary: "A handy collection of command‑line utilities for everyday file manipulation, inspection, and verification on Linux systems."
 ---
 
-Encoding
+{{< toc >}}
+
+## Inspection
+
+Determine encoding and file type:
 
 ```bash
-iconv -f cp1251 -t utf8
-file -bi
+file -bi <file_name>
 ```
 
-Determine file type
+Determine file type:
 
 ```bash
-file file_name
+file <file_name>
 ```
 
-Display file or file system information
+Display file or file system information:
 
 ```bash
 stat <file path|filesystem path>
 ```
 
-Display ELF-file information
+Display ELF-file information:
 
 ```bash
 readelf -a <file path|filesystem path>
 ```
 
-Show header of file
+Show the header of a file:
 
 ```bash
 cat /usr/bin/python3.9 | hexdump -C | head
 ```
 
-Compare files
+Show all symbols, including line endings and tabs:
 
 ```bash
-comm
-diff
+cat -A <file_name>
 ```
 
-Merge files
+Display in hexadecimal:
 
 ```bash
-paste
+hexdump -C <file_name>
+xxd <file_name>
 ```
 
-Clean file
+Display the assembler mnemonics for the machine instructions:
+
+```bash
+objdump -d <file_name>
+```
+
+Show the filesystem where a file resides:
+
+```bash
+df <file path>
+```
+
+Show inodes:
+
+```bash
+ls -i <file path>
+```
+
+Locale of a binary:
+
+```bash
+type -a <command>
+whereis <command>
+which <command>
+command -v <command>
+```
+
+## Conversion and editing
+
+Convert encoding:
+
+```bash
+iconv -f cp1251 -t utf8 <file_name>
+```
+
+Translate or delete characters:
+
+```bash
+tr <set1> <set2>
+```
+
+Replace text in all files:
+
+```bash
+sed -i 's/old_text/new_text/g' *
+```
+
+## Comparison and merging
+
+Compare files:
+
+```bash
+comm <file1> <file2>
+diff <file1> <file2>
+```
+
+Merge files:
+
+```bash
+paste <file1> <file2>
+```
+
+## Clean a file
 
 ```bash
 truncate -s 0 <file_name>
@@ -62,66 +127,30 @@ shred <file_name>
 shred -zu <file_name>
 ```
 
-Translate or delete characters
+## Integrity
 
-```bash
-tr
-```
-
-Show inodes
-
-```bash
-ls -i <file path>
-```
-
-Show file system where file
-
-```bash
-df <file path>
-```
-
-Print the locate of binary
-
-```bash
-type -a command
-whereis command
-which command
-command -v command
-```
-
-Show all symbols
-
-```bash
-cat -A file_name
-```
-
-Find changed files use md5
+Find changed files using md5:
 
 ```bash
 find . -type f -exec md5sum {} \; > checklist.chk
 md5sum -c checklist.chk
 ```
 
-Display in hexadecimal
+## Output and extraction
+
+Output starting with a byte:
 
 ```bash
-hexdump -C
-xdd
+tail -c +<number of bytes> <file_name>
 ```
 
-Output starting with byte
+Print only matching parts:
 
 ```bash
-tail -c +<number of bytes> <file name>
+grep -Eo "pattern" <file> | sort | uniq
 ```
 
-Display the assembler mnemonics for the machine instructions
-
-```bash
-objdump -d <file name>
-```
-
-Multiline
+Multiline command:
 
 ```bash
 {
@@ -129,24 +158,29 @@ Multiline
 } > <file name>
 ```
 
-Create file with content
+Create a file with content:
 
 ```bash
 echo "<content>" > <file name>
 printf "<content>" | tee <file name>
 ```
 
+Split a file:
+
+```bash
+split -b <size> <file name> <prefix>_
+```
+
 ## Search in files
 
 ```bash
-find -name *.c -type f | xargs grep open
-
-grep -R open --include="*.c".
+find -name "*.c" -type f | xargs grep open
+grep -R open --include="*.c" .
 ```
 
 ## Ldd
 
-Show shared object dependencies
+Show shared object dependencies:
 
 ```bash
 ldd /path_to_object
@@ -154,62 +188,48 @@ ldd /path_to_object
 
 ## TAR
 
-Create archive
+Create archive:
 
 ```bash
 tar -cvpzf archive.tar.gz /forpack
 ```
 
-Unpack archive
+Unpack archive:
 
 ```bash
 tar -xzvf archive.tar.gz
 tar -xfvj archive.tar.bz2 -C /var/www
 ```
 
-View archive
+View archive:
 
 ```bash
 tar -tf archive.tar
 ```
 
-## TREE
+## Tree
+
+Show the directory tree to depth 2, directories only:
 
 ```bash
 tree -d -L 2
 ```
 
-## SED
-
-Replace in all files
-
-```bash
-sed -i 's/old_text/new_text/g' *
-```
-
-## Grep
-
-Print only matching parts
-
-```bash
-grep -Eo "pattern" file | sort | uniq
-```
-
 ## Cp
 
-Copy with attributes mode, ownership, timestamps
+Copy with attributes, mode, ownership and timestamps:
 
 ```bash
 cp -rp /source /destination
 ```
 
-Copy with save all parameters
+Copy preserving all parameters (archive mode):
 
 ```bash
 cp -a /source /destination
 ```
 
-Backup
+Backup:
 
 ```bash
 cp <file name>.txt{,.bak}
@@ -217,19 +237,19 @@ cp <file name>.txt{,.bak}
 
 ## Shred
 
-Overwrite a file and delete
+Overwrite a file and delete:
 
 ```bash
-shred -zvu -n 10 file_name
+shred -zvu -n 10 <file_name>
 ```
 
-Overwrite a file
+Overwrite a file:
 
 ```bash
-shred -zv -n 10 file_name
+shred -zv -n 10 <file_name>
 ```
 
-Overwrite a partition
+Overwrite a partition:
 
 ```bash
 shred -fvz /dev/sdXX
@@ -237,13 +257,13 @@ shred -fvz /dev/sdXX
 
 ## Tail
 
-Terminate tail when process over
+Terminate `tail` when the process exits:
 
 ```bash
 tail -f <file name> --pid=<PID>
 ```
 
-Wait when file exist
+Wait until the file exists:
 
 ```bash
 tail -f <file name> --retry
@@ -251,7 +271,7 @@ tail -f <file name> --retry
 
 ## Install
 
-Create directory
+Create a directory:
 
 ```bash
 install -d <path>
