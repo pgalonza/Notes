@@ -22,7 +22,51 @@ Frameworks covered in this note fall into five levels, from abstract to concrete
     - Paved Road + Guardrails, Shift Left
 - Standards and checklists — "specific requirements and control lists"
     - ISO/IEC 27034, GOST R 56939-2024, OWASP ASVS, OWASP Top 10, CIS Controls, CWE Top 25
+- Static analysis internals — "how SAST tools actually see the code"
+    - AST, IR, SSA, CFG, dataflow, taint analysis
 
+
+## Tools
+
+Tools that implement the practices described in this note. Grouped by where they fit in the pipeline.
+
+### Secret scanning
+
+- **gitleaks** — scans git repositories and commit history for leaked secrets; fits pre-commit hooks and CI ([repo](https://github.com/gitleaks/gitleaks))
+- **betterleaks** — secret detection across repositories and beyond git history ([repo](https://github.com/betterleaks/betterleaks))
+- **trufflehog** — secret scanning with verification of found credentials against the live services ([repo](https://github.com/trufflesecurity/trufflehog))
+
+### Supply chain
+
+- **renovate** — automated dependency updates: fresh dependencies mean fewer known CVEs in the supply chain ([repo](https://github.com/renovatebot/renovate))
+
+### SAST
+
+- **semgrep** — lightweight static analysis based on pattern matching: rules are written as code snippets with metavariables, so custom checks are easy to write and read ([repo](https://github.com/semgrep/semgrep), [rules registry](https://semgrep.dev/explore))
+- **CodeQL** — GitHub's semantic static analysis engine: code is extracted into a queryable relational database (an IR in the sense of the [static analysis internals](#static-analysis-internals) section), and vulnerabilities are found by querying it in QL — a declarative query language; taint tracking is built into the language (`DataFlow::hasFlow`), with per-framework source/sink/sanitizer model libraries; free for open-source research and use on public repos ([repo](https://github.com/github/codeql), [docs](https://codeql.github.com/docs/), [cli](https://github.com/github/codeql-cli-binaries/tree/main), [cli doc](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli), [bundle](https://github.com/github/codeql-action/releases))
+- **SonarQube** — code quality and security platform: scans ~30 languages for bugs, vulnerabilities and code smells, enforces "quality gates" in CI, maps findings to CWE, OWASP Top 10, STIG; deep taint analysis requires a commercial edition ([repo](https://github.com/SonarSource/sonarqube), [site](https://www.sonarsource.com/products/sonarqube/))
+
+## SBOM
+
+trivy
+syft
+cdxgen
+
+
+## Static analysis internals
+
+- **AST (Abstract Syntax Tree)** — tree representation of the code's syntactic structure, built by the parser; drops syntax noise (braces, semicolons), keeping only structure. Basis for structural pattern matching in SAST: rules search for code shapes instead of regexes (semgrep, tree-sitter); also the source for metavariables and data flow extraction. Limitation: per-file, per-language, no cross-file context
+- **IR (Intermediate Representation)** — normalized, language-independent form that code is lowered into after parsing, so one analysis engine works over many languages. Typical forms: SSA (each variable assigned once — makes data flow explicit), call graphs, CFGs. Examples: CodeQL database, LLVM IR, Joern CPG. Deep taint analysis and cross-file findings require the IR level, which is why they sit in commercial SAST engines (e.g., semgrep Pro)
+- **SSA (Static Single Assignment)** — form of IR in which every variable is assigned exactly once: on reassignment a new version is created (`x1`, `x2`, ...), and at control-flow merge points (where different versions of a variable meet) a special φ-function (phi node) picks the right version depending on the path taken. Key property: use and definition are directly linked — each use refers to exactly one definition, so def-use chains come for free without running reaching-definitions analysis; dataflow through branches becomes explicit in the φ-nodes. This makes SSA the standard substrate for modern analyses (constants propagation, liveness, taint tracking becomes "follow the version chain"). Prerequisite for building SSA: dominance frontiers computed over the CFG. Examples: LLVM IR is in SSA form, CodeQL and Joern use SSA-based representations
+- **CFG (Control Flow Graph)** — graph where nodes are basic blocks (straight-line sequences of instructions with no jumps except at the end) and edges are possible transfers of control (branches, loops, calls, returns). Shows all paths execution can take; entry block → ... → exit block. Used for: unreachable code detection, dominance analysis, path-sensitive checks (a check before a use on all paths vs. some), loop analysis, and as the backbone over which dataflow analysis is computed. Builds on IR; combined with a call graph gives the interprocedural view
+- **ICFG (Interprocedural CFG)** — extension of the CFG for the whole program: per-procedure CFGs connected by call edges (caller → callee at each call site) and return edges (callee back to caller). Makes the analysis interprocedural — a value can be tracked into a function and back, which is exactly what cross-file and cross-function vulnerability detection needs (e.g., tainted data passed as an argument). Cost: much larger graph, so practical engines use call graphs to prune and analyze only reachable code
+- **Dataflow analysis** — a family of static techniques that compute facts about how values propagate through the program over the CFG/ICFG: which definitions reach which uses (reaching definitions), where a variable is live (liveness), what constant a variable can hold (constant propagation). Formulated as fixpoint computation: facts are propagated along graph edges until nothing changes (monotone framework, worklist algorithm). In SAST it powers things like "variable used uninitialized", "null dereference possible", and is the foundation layer for taint analysis
+- **Taint analysis** — specialized dataflow analysis tracking "tainted" data: sources (entry points of untrusted input — HTTP params, DB reads, env vars) propagate taint through assignments, string operations, and function calls (ICFG call/return edges), until they reach sinks (dangerous operations — SQL query, command exec, file path, HTML output). If tainted data reaches a sink without passing through a sanitizer (escaping, parameterized queries), a vulnerability is reported (SQL injection, XSS, RCE, path traversal). This is the core engine of SAST vulnerability detection (CodeQL, Joern, semgrep Pro, Checkmarx, Fortify); rule quality comes down to a good source/sink/sanitizer model per framework
+
+### Tooling
+
+- **ssadump** — Go SSA-form builder/dump tool from `golang.org/x/tools/go/ssadump` (part of `golang.org/x/tools`): prints a Go program reconstructed into SSA form, function by function, with φ-nodes at control-flow merge points — the fastest way to see SSA on a real language without touching LLVM ([repo](https://pkg.go.dev/golang.org/x/tools/go/ssa))
+- **callgraph** — Go call graph construction tool from `golang.org/x/tools/cmd/callgraph`: builds and renders the interprocedural call graph of a Go program (via RTA or CHA algorithms), output as text, DOT (Graphviz) or numbered edges; a hands-on example of the call graph concept from the IR/ICFG entries above ([repo](https://pkg.go.dev/golang.org/x/tools/cmd/callgraph))
 
 ## Maturity models
 
