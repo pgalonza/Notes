@@ -12,29 +12,39 @@ aliases:
 
 ## Commands
 
-Create container from rootfs
+### Create a container from a rootfs
+
+Create a tarball and import it as an image:
 
 ```bash
 tar --verbose --create --file <file name>.tar --directory <path to rootfs> .
 cat <file name>.tar | sudo docker import - <image name>
 ```
 
+Or pipe the rootfs directly:
+
 ```bash
 tar -C <path to rootfs> -c . | docker import - <image name>
 ```
 
-```text
+The same can be done in a Dockerfile:
+
+```dockerfile
 FROM scratch
 ADD <path to rootfs> /
 ```
 
-Systemd in container
+### Systemd in a container
 
 ```bash
-docker <> --volume /sys/fs/cgroup:/sys/fs/cgroup:rw --cgroupns=host --priveleged --command (/usr)/sbin/init
+docker run \
+  --volume /sys/fs/cgroup:/sys/fs/cgroup:rw \
+  --cgroupns=host \
+  --privileged \
+  <image> /sbin/init
 ```
 
-Remove all images
+### Remove all containers and images
 
 ```bash
 docker stop $(docker ps -a -q)
@@ -42,7 +52,7 @@ docker rm $(docker ps -a -q)
 docker rmi $(docker images -q -f dangling=true)
 ```
 
-Show size of layers
+### Show size of layers
 
 ```bash
 docker history --human --format '{{.Size}}\t{{.CreatedBy}}' <image>
@@ -50,16 +60,16 @@ docker history --human --format '{{.Size}}\t{{.CreatedBy}}' <image>
 
 ## Security
 
-### Security Options
+### Security options
 
 ```bash
 --security-opt=no-new-privileges
 --read-only
 ```
 
-### Linux Capabilities
+### Linux capabilities
 
-Fine-grained privilege control by adding or dropping individual capabilities.
+Fine-grained privilege control by adding or dropping individual capabilities:
 
 ```bash
 --cap-drop=ALL --cap-add=NET_BIND_SERVICE
@@ -89,19 +99,20 @@ Pass a custom profile for fine-grained control:
 --security-opt seccomp=/path/to/custom-profile.json
 ```
 
-### User & Privilege Drop
+### User and privilege drop
 
-[gosu](https://github.com/tianon/gosu)
+[gosu](https://github.com/tianon/gosu) — run a process as another user without the overhead of `su`/`sudo`:
 
 ```bash
-gosu
+gosu <user> <command>
 ```
 
 ## Tools
 
-* Crane - tool for building and managing container images, written in Go.
-* BuildKit - tool for building container images, written in Go.
-* Buildah - tool for building OCI/Docker container images without a daemon, written in Go.
+- [Skopeo](https://github.com/containers/skopeo) — tool for inspecting, copying, and signing container images without a daemon.
+- [Crane](https://github.com/google/go-containerregistry) — tool for building and managing container images, written in Go.
+- BuildKit — tool for building container images, written in Go.
+- Buildah — tool for building OCI/Docker container images without a daemon, written in Go.
 
 ## Cache
 
@@ -109,13 +120,15 @@ gosu
 
 ## Configs
 
-Host config path
+Host config path:
 
-__/var/lib/docker/containers/<ID>/hostconfig.json__
+```text
+/var/lib/docker/containers/<ID>/hostconfig.json
+```
 
 ## Start scripts
 
-Execute commands and start more one process in container
+Execute commands and start more than one process in a container:
 
 ```bash
 #!/usr/bin/env bash
@@ -138,32 +151,35 @@ wait $!
 
 [Example](https://github.com/pgalonza/docker-build-demo)
 
-## Dockerfile
+### Dockerfile
 
-Here-Documents
+Here-documents:
 
 ```dockerfile
 RUN <<'EOF'
   <commands>
 EOF
 ```
+
 ```dockerfile
 COPY <<'EOF' <file name>
   <text>
 EOF
 ```
+
 ```dockerfile
 COPY <<-EOT <file name>.sh
   "${<variable>}"
 EOT
 ```
+
 ```dockerfile
 COPY <<-"EOT" <file name>.sh
   echo "${<variable>}"
 EOT
 ```
 
-Multistage builder
+### Multistage build
 
 ```dockerfile
 FROM <base image> AS <stage name>
@@ -173,12 +189,16 @@ FROM <stage name or base image> AS <stage name>
 <commands>
 ```
 
+Build a specific stage:
+
 ```bash
 docker build --target <stage name> -t <image name> .
 ```
 
-## Docker compase
+## Docker Compose
+
+Run with multiple compose files (later files override earlier ones):
 
 ```bash
-docker-compose up -d -f <file name>.yml -f <file name>.yml
+docker compose up -d -f <file name>.yml -f <file name>.yml
 ```
